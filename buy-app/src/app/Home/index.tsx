@@ -18,11 +18,12 @@ export function Home() {
       <View style={styles.form}>
         <Input placeholder="O que você precisa comprar?" />
         <Button title="Adicionar" />
+
       </View>
 
       <View style={styles.content}>
         <Filter status={FilterStatus.DONE} isActive />
-        <Filter status={FilterStatus.PENDING} isActive={false} />
+        {/* <Filter status={FilterStatus.PENDING} isActive={false} /> */}
       </View>
     </View> 
   )

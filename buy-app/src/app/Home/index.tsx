@@ -1,4 +1,4 @@
-import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
@@ -9,8 +9,11 @@ import { Item } from "@/components/Item";
 import { styles } from "./styles";
 
 const FILTER_STATUS: FilterStatus[] = [FilterStatus.PENDING, FilterStatus.DONE]; // referência de padrão
+const ITEMS = Array.from({  length: 100 }).map((_, index) => index.toString());
 
 export function Home() {
+  console.log("ITEMS", ITEMS);
+
   return (
     <View style={styles.container}>
       <Image source={require("@/assets/logo.png")} style={styles.logo} />"
@@ -31,23 +34,38 @@ export function Home() {
 
         // Scroll: opções que não encaixam completamente na tela
         // Flatlist: para vários items, é performático
-        <ScrollView>
-          {Array.from({ length: 100 }).map((_, index) => {
+        {/* <ScrollView>
+          {ITEMS.map((value) => {
             // console.log(value, index);
 
             return (
               <Item
-                key={index}
+                key={value}
                 data={{
                   status: FilterStatus.DONE,
-                  description: "Café",
+                  description: value.toString(),
                 }}
                 onStatus={() => console.log("mudar o status")}
                 onRemove={() => console.log("remover")}
               />
             );
           })}
-        </ScrollView>
+        </ScrollView> */}
+
+        <FlatList
+          data={ITEMS}
+          keyExtractor={item => item}
+          renderItem={({ item }) => (
+            <Item
+                data={{
+                  status: FilterStatus.DONE,
+                  description: item
+                }}
+                onStatus={() => console.log("mudar o status")}
+                onRemove={() => console.log("remover")}
+              />
+          )}
+        />
 
         {/* <Filter status={FilterStatus.PENDING} isActive={false} /> */}
         {/* <Item data={{

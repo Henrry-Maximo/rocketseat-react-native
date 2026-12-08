@@ -4,7 +4,7 @@ import { Text, TouchableOpacity, TouchableOpacityProps } from "react-native";
 
 import { styles } from "./styles";
 import { FilterStatus } from "@/types/FilterStatus";
-import { StatusIcon } from "@/components/Status";
+import { StatusIcon } from "@/components/StatusIcon";
 
 type Props = TouchableOpacityProps & {
   status: FilterStatus;

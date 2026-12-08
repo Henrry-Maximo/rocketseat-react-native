@@ -1,11 +1,12 @@
 import { Image, Text, TouchableOpacity, View } from "react-native"
 
 import { Button } from "@/components/Button"
+import { Input } from "@/components/Input"
+import { FilterStatus } from "@/types/FilterStatus"
+import { Filter } from "@/components/Filter"
+import { Item } from "@/components/Item"
 
 import { styles } from "./styles"
-import { Input } from "@/components/Input"
-import { Filter } from "@/components/Filter"
-import { FilterStatus } from "@/types/FilterStatus"
 
 const FILTER_STATUS: FilterStatus[] = [
   FilterStatus.PENDING,
@@ -44,6 +45,14 @@ export function Home() {
         </TouchableOpacity>
         </View>
         {/* <Filter status={FilterStatus.PENDING} isActive={false} /> */}
+
+        <Item data={{
+          status: FilterStatus.DONE, 
+          description: "Café"
+          }}
+          onStatus={() => console.log("mudar o status")}
+          onRemove={() => console.log("remover")}
+        />
       </View>
     </View> 
   )

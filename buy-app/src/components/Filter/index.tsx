@@ -1,4 +1,5 @@
 import { Text, TouchableOpacity, TouchableOpacityProps } from "react-native";
+import { AntDesign, MaterialIcons } from "@expo/vector-icons"; 
 
 import { FilterStatus } from "@/types/FilterStatus";
 import { styles } from "./styles";
@@ -15,6 +16,9 @@ export function Filter({ status, isActive, ...rest }: Props) {
       activeOpacity={0.8}
       {...rest}
       >
+      <AntDesign size={18} />
+      <MaterialIcons name="home" size={18} />
+
       <Text style={styles.title}>
         { status === FilterStatus.DONE ? "Comprados" : "Pendentes" }
       </Text>

@@ -3,11 +3,11 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: '#2C47B1',
-    height: 48,
-    width: "100%",
-    borderRadius: 8,
+    justifyContent: 'center',
     alignItems: 'center',
-    justifyContent: 'center'
+    borderRadius: 8,
+    width: "100%",
+    height: 48,
   },
   title: {
     color: "#FFFFFF",

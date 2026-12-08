@@ -10,8 +10,7 @@ export function Home() {
         source={require("@/assets/logo.png")} 
         style={styles.logo} 
       />
-
-      <Button />
+      <Button title="Adicionar" />
     </View> 
   )
 };

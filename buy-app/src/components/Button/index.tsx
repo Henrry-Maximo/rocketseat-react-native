@@ -1,11 +1,17 @@
-import { Text, TouchableOpacity } from "react-native";
+import { Text, TouchableOpacity, TouchableOpacityProps } from "react-native";
 
 import { styles } from "./styles";
 
-export function Button() {
+type Props = TouchableOpacityProps & {
+  title: string;
+  // onPress: (value: number) => void;
+}
+
+export function Button({ title, ...rest }: Props) {
   return (
-    <TouchableOpacity style={styles.container}>
-      <Text style={styles.title}>Adicionar</Text>
+    <TouchableOpacity 
+      style={styles.container} {...rest}>
+      <Text style={styles.title}>{title}</Text>
     </TouchableOpacity>
   )
 }
